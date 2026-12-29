@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { EVAL } from '../docs/js/model.js';
-import { CONCEPTS } from '../docs/js/content.js';
+import { EVAL } from '../docs/app/js/model.js';
+import { CONCEPTS } from '../docs/app/js/content.js';
 const docs = path.resolve(import.meta.dirname, '../docs'), read = f => readFileSync(path.join(docs, f), 'utf8');
 const files = readdirSync(docs, { recursive: true }).filter(f => statSync(path.join(docs, f)).isFile() && !path.basename(f).startsWith('.'));
 

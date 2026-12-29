@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { patterns, forget, suggest, laterSlot, newlyDue, duePlans, ics, localDay, dayPart } from '../docs/js/agent.js';
-import { masteryOf } from '../docs/js/engine.js';
-import { CONCEPTS } from '../docs/js/content.js';
+import { patterns, forget, suggest, laterSlot, newlyDue, duePlans, ics, localDay, dayPart } from '../docs/app/js/agent.js';
+import { masteryOf } from '../docs/app/js/engine.js';
+import { CONCEPTS } from '../docs/app/js/content.js';
 
 const NOW = +new Date(2026, 5, 10, 16, 0);
 const A = (id, o = {}) => ({ id, conceptId: 'friction', questionId: 'friction:' + id, kind: 'choice', correct: true, isNew: true, rewards: true, explanationType: 'story', at: NOW - 3600e3, dayPart: 'afternoon', ms: 20000, ...o });

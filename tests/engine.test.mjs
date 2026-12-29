@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BKT, bktStep, masteryOf, priorFromMock, arms, sampleBeta, pickExplanation, pickQuestion } from '../docs/js/engine.js';
-import { judge, train, features } from '../docs/js/classifier.js';
-import { check, trainNet, forward, encode, pack } from '../docs/js/neural.js';
+import { BKT, bktStep, masteryOf, priorFromMock, arms, sampleBeta, pickExplanation, pickQuestion } from '../docs/app/js/engine.js';
+import { judge, train, features } from '../docs/app/js/classifier.js';
+import { check, trainNet, forward, encode, pack } from '../docs/app/js/neural.js';
 import { BLIND } from './blind-answers.mjs';
-import { MODELS, EVAL } from '../docs/js/model.js';
+import { MODELS, EVAL } from '../docs/app/js/model.js';
 import { TRAINING } from '../tools/training.mjs';
-import { CONCEPTS } from '../docs/js/content.js';
-import { mockRows, rng } from '../docs/js/seed.js';
+import { CONCEPTS } from '../docs/app/js/content.js';
+import { mockRows, rng } from '../docs/app/js/seed.js';
 import { TRICKY } from './tricky-answers.mjs';
 
 const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} vs ${b}`);

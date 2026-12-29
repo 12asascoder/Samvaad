@@ -16,7 +16,7 @@ export function speakPage(id) {
   V ??= { id, phase: 'idle' };
   return h`<div class="page narrow"><header><p class="eyebrow"><a href="#/express">Express</a> · ${c.title}</p><h1 tabindex="-1">Say it aloud</h1><p>Explain ${c.title.toLowerCase()} in your own words, as if to a friend.</p></header>
     ${V.phase === 'rec' ? recording() : V.metrics ? result(c) : start(c)}
-    <section class="card"><h2>Key words</h2><br><p class="mute">Record each word three times and I can listen for it when you practise. I compare sounds only, so I can miss words or mistake others for them.</p>
+    <section class="card"><h2>Key words</h2><p class="mute">Record each word three times and I can listen for it when you practise. I compare sounds only, so I can miss words or mistake others for them.</p>
       <ul class="list">${c.keywords.map(w => { const n = samples(w).length; return h`<li><div><h3>${w}</h3><p>${n >= 3 ? 'Ready: 3 samples' : `${n} of 3 samples`}</p></div><div class="chips">
         ${n < 3 && h`<button data-do="sample" data-arg="${w}" aria-label="Record ${w}, sample ${n + 1} of 3">Record ${n + 1} of 3</button>`}${n > 0 && h`<button data-do="clearSamples" data-arg="${w}" aria-label="Delete samples of ${w}">Delete samples</button>`}</div></li>`; })}</ul><p id="sample-note" role="status" class="gold-t"></p></section>
     <p class="small mute">Samvaad measures how you spoke. It does not understand what you said and can’t tell whether it was correct.</p></div>`;
@@ -26,11 +26,11 @@ const recording = () => h`<section class="card hot"><h2 tabindex="-1" data-focus
 
 function result(c) {
   const m = V.metrics, sec = x => `${x.toFixed(1)} s`;
-  if (!m.speaking) return h`<section class="card"><h2 tabindex="-1" data-focus>I couldn’t pick up any speech</h2><br><p>Try moving closer to the microphone, or check that the right one is selected.</p><button class="primary" data-do="again">Try again</button></section>`;
+  if (!m.speaking) return h`<section class="card"><h2 tabindex="-1" data-focus>I couldn’t pick up any speech</h2><p>Try moving closer to the microphone, or check that the right one is selected.</p><button class="primary" data-do="again">Try again</button></section>`;
   return h`<section class="card"><h2 tabindex="-1" data-focus>How it sounded</h2>
     <dl class="stats"><div><dt>Talking time</dt><dd>${sec(m.speaking)}</dd></div><div><dt>Pauses over 0.3 s</dt><dd>${m.pauses}</dd></div><div><dt>Longest pause</dt><dd>${m.pauses ? sec(m.longestPause) : 'none'}</dd></div><div><dt>Average volume</dt><dd>${Math.round(m.volume)} dB</dd></div><div><dt>Volume range</dt><dd>${Math.round(m.variation)} dB</dd></div></dl>
     <p class="mute small">Volume is relative to the loudest your microphone can record (0 dB), so compare it only with your own recordings on this device. Pauses aren’t bad: they give people time to think.</p>
-    ${V.heard ? h`<h3>Key words I listened for</h3><br>${Object.entries(V.heard).map(([w, r]) => h`<p>“${w}”: ${r.hits ? `something sounded like it about ${plural(r.hits, 'time')}` : 'no close match'}${!r.clear ? '. Your samples of this word vary, or sound close to another key word, so treat this as a guess' : ''}</p>`)}` : h`<p>No key words were checked, because none has 3 samples yet.</p>`}
+    ${V.heard ? h`<h3>Key words I listened for</h3>${Object.entries(V.heard).map(([w, r]) => h`<p>“${w}”: ${r.hits ? `something sounded like it about ${plural(r.hits, 'time')}` : 'no close match'}${!r.clear ? '. Your samples of this word vary, or sound close to another key word, so treat this as a guess' : ''}</p>`)}` : h`<p>No key words were checked, because none has 3 samples yet.</p>`}
     <audio controls src="${V.url}"></audio>
     <div class="row">${V.kept ? h`<span class="gold-t">Recording kept on this device.</span><button data-do="unkeep">Delete recording</button>` : h`<button data-do="keep">Keep recording</button>`}<button class="primary" data-do="again">Try again</button><a class="btn" href="#/listen/${c.id}">Explain it to a listener</a></div></section>`;
 }

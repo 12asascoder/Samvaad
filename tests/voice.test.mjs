@@ -4,8 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { RATE, measure, fft, mfcc, dtwCosts, makeTemplate, spot, resample, wav } from '../docs/js/voice.js';
-import { rng } from '../docs/js/seed.js';
+import { RATE, measure, fft, mfcc, dtwCosts, makeTemplate, spot, resample, wav } from '../docs/app/js/voice.js';
+import { rng } from '../docs/app/js/seed.js';
 
 const r = rng(3), noise = (s, a = 0.001) => Float32Array.from({ length: s * RATE }, () => (r() - 0.5) * a);
 const tone = (s, f = 220, a = 0.3) => Float32Array.from({ length: s * RATE }, (_, i) => a * Math.sin(2 * Math.PI * f * i / RATE));

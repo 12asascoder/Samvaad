@@ -1,5 +1,5 @@
-import * as db from '/Samvaad/js/db.js';
-import { loadMock } from '/Samvaad/js/seed.js';
+import * as db from '/Samvaad/app/js/db.js';
+import { loadMock } from '/Samvaad/app/js/seed.js';
 
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
@@ -36,7 +36,7 @@ const until = async (f, what, ms = 6000) => { for (let t = 0; t < ms; t += 40) {
 const btn = t => [...D().querySelectorAll('button, a, summary')].find(b => b.textContent.trim() === t && b.checkVisibility());
 const click = async t => { (await until(() => btn(t), `"${t}"`)).click(); await sleep(120); };
 const go = async (hash, want) => { W().location.hash = hash; await sleep(120); await until(() => text().includes(want), want); };
-const load = async (path = '') => { const p = new Promise(r => frame.onload = r); frame.src = 'about:blank'; await p; const n = new Promise(r => frame.onload = r); frame.src = '/Samvaad/' + path; await n; await until(() => q('#main h1'), 'first page'); };
+const load = async (path = '') => { const p = new Promise(r => frame.onload = r); frame.src = 'about:blank'; await p; const n = new Promise(r => frame.onload = r); frame.src = '/Samvaad/app/' + path; await n; await until(() => q('#main h1'), 'first page'); };
 const saved = []; // calendar files the app tries to download
 const catchDownloads = () => { W().HTMLAnchorElement.prototype.click = function () { saved.push([this.download, this.href]); }; };
 
@@ -150,11 +150,11 @@ test('edge: 400 random clicks and answers cause no errors', async () => {
   for (const m of await db.all('mastery')) ok(m.pKnow >= 0 && m.pKnow <= 1);
 });
 test('pwa: manifest is relative and icons exist; app loads offline', async () => {
-  const m = await (await fetch('/Samvaad/manifest.webmanifest')).json(); eq([m.start_url, m.scope, m.display], ['./', './', 'standalone']);
-  for (const i of m.icons) { const b = await createImageBitmap(await (await fetch('/Samvaad/' + i.src)).blob()); eq(`${b.width}x${b.height}`, i.sizes); }
+  const m = await (await fetch('/Samvaad/app/manifest.webmanifest')).json(); eq([m.start_url, m.scope, m.display], ['./', './', 'standalone']);
+  for (const i of m.icons) { const b = await createImageBitmap(await (await fetch('/Samvaad/app/' + i.src)).blob()); eq(`${b.width}x${b.height}`, i.sizes); }
   await until(() => W().navigator.serviceWorker.controller, 'service worker in control', 8000);
   const mark = await db.put('attempts', { studentId: 'me', conceptId: 'density', questionId: 'density:0', kind: 'choice', correct: true, isNew: true, at: Date.now() });
-  await fetch('/offline'); let dead = false; try { await fetch('/Samvaad/index.html', { cache: 'no-store' }); } catch { dead = true; } ok(dead, 'server really is unreachable');
+  await fetch('/offline'); let dead = false; try { await fetch('/Samvaad/app/index.html', { cache: 'no-store' }); } catch { dead = true; } ok(dead, 'server really is unreachable');
   await load(); await go('#/learn/density', 'How does this sound?'); ok(await db.get('attempts', mark), 'data saved before going offline is still there');
 });
 test('app: delete everything returns to a first visit', async () => {

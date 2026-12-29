@@ -2,7 +2,7 @@
 export function startBackground(canvas) {
   const ctx = canvas.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
   let w, hgt, mouse = { x: -1000, y: -1000 }, frame;
-  const size = () => { w = canvas.width = innerWidth; hgt = canvas.height = innerHeight; if (still.matches) draw(); };
+  const size = () => { w = canvas.width = canvas.clientWidth; hgt = canvas.height = canvas.clientHeight; if (still.matches) draw(); };
   const ps = Array.from({ length: 60 }, () => ({ x: Math.random() * innerWidth, y: Math.random() * innerHeight, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3, r: Math.random() * 1.5 + .5, o: Math.random() * .5, f: Math.random() * .005 + .001 }));
   function draw() {
     ctx.clearRect(0, 0, w, hgt);
@@ -25,5 +25,7 @@ export function startBackground(canvas) {
   }
   addEventListener('resize', size); addEventListener('mousemove', e => mouse = { x: e.clientX, y: e.clientY });
   const go = () => { cancelAnimationFrame(frame); still.matches ? draw() : tick(); };
-  still.addEventListener('change', go); size(); go();
+  let seen = false;
+  still.addEventListener('change', () => seen && go());
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { size(); go(); } else cancelAnimationFrame(frame); }).observe(canvas);
 }

@@ -1,6 +1,6 @@
-// Offline support. VERSION and FILES are filled in by tools/build.mjs; run it after changing anything in docs/.
-const VERSION = 'f316d803f07d';
-const FILES = ["./","fonts/GeistVF.woff","icons/icon-192.png","icons/icon-512.png","index.html","js/agent.js","js/app.js","js/background.js","js/classifier.js","js/content.js","js/db.js","js/engine.js","js/express.js","js/lesson.js","js/model.js","js/neural.js","js/pages.js","js/recorder-worklet.js","js/seed.js","js/speak.js","js/ui.js","js/voice.js","manifest.webmanifest","styles.css"];
+// Offline support. VERSION and FILES are filled in by tools/build.mjs; run it after changing anything in docs/app/.
+const VERSION = 'fccb115ca7b0';
+const FILES = ["./","fonts/GeistVF.woff","icons/icon-192.png","icons/icon-512.png","index.html","js/agent.js","js/app.js","js/background.js","js/classifier.js","js/content.js","js/db.js","js/engine.js","js/express.js","js/lesson.js","js/model.js","js/neural.js","js/pages.js","js/recorder-worklet.js","js/seed.js","js/speak.js","js/ui.js","js/voice.js","manifest.webmanifest","styles.css","theme.js"];
 const CACHE = `samvaad-${VERSION}`;
 
 self.addEventListener('install', e => e.waitUntil(

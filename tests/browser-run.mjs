@@ -6,10 +6,10 @@ import { existsSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { wav as encodeWav } from '../docs/js/voice.js';
+import { wav as encodeWav } from '../docs/app/js/voice.js';
 
 const root = path.resolve(import.meta.dirname, '..');
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff': 'font/woff', '.svg': 'image/svg+xml' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
 let finish; const done = new Promise(r => finish = r);
 let offline = false;
 export const server = http.createServer(async (req, res) => {
@@ -17,7 +17,7 @@ export const server = http.createServer(async (req, res) => {
   if (u === '/result') { let b = ''; for await (const c of req) b += c; res.end(); return finish(JSON.parse(b)); }
   if (u === '/offline') { offline = true; return res.end(); } // simulate the host going away
   if (offline && u.startsWith('/Samvaad/')) return req.socket.destroy();
-  const file = u.startsWith('/Samvaad/') ? path.join(root, 'docs', u.slice(9) || 'index.html') : path.join(root, u);
+  const file = u.startsWith('/Samvaad/') ? path.join(root, 'docs', u.slice(9).replace(/(^|\/)$/, '$1index.html')) : path.join(root, u);
   if (!file.startsWith(root)) return res.writeHead(403).end();
   try { const body = await readFile(file); res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'text/plain', 'cache-control': 'no-store' }).end(body); }
   catch { res.writeHead(404).end(); }

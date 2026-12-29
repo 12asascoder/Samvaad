@@ -1,5 +1,5 @@
 // Learn: the concept list and the explain → "How does this sound?" → question loop.
-import { h, raw, S, $, concept, mastery, saveMastery, save, readAloud, stopReading, say } from './ui.js';
+import { h, raw, S, $, thumb, concept, mastery, saveMastery, save, readAloud, stopReading, say } from './ui.js';
 import { TYPES, TYPE_NAMES } from './content.js';
 import { arms, pickExplanation, pickQuestion, masteryLabel } from './engine.js';
 import { check } from './neural.js';
@@ -10,7 +10,7 @@ export const FEEDBACK = { sense: 'Makes sense', hard: 'Too hard', easy: 'Too eas
 export const masteryView = id => { const m = mastery(id), p = Math.round(m.pKnow * 100); return h`<div class="small">${masteryLabel(m)}${m.n ? h` · est. ${p}%` : ''}<div class="meter" aria-hidden="true"><i style="width:${m.n ? p : 0}%"></i></div></div>`; };
 
 export const learnPage = () => h`<div class="page"><header><h1 tabindex="-1">Learn</h1><p>Ten ideas from Class 8 science, each explained four ways.</p></header>
-  <ul class="list">${S.concepts.map(c => h`<li><div><h3><a href="#/learn/${c.id}">${c.title}</a></h3><p>${c.area}</p></div>${masteryView(c.id)}</li>`)}</ul></div>`;
+  <div class="grid">${S.concepts.map(c => h`<a class="idea" href="#/learn/${c.id}">${thumb(c)}<p class="eyebrow">${c.area}</p><h3>${c.title}</h3>${masteryView(c.id)}</a>`)}</div></div>`;
 
 let L = null;
 const mine = () => arms(S.attempts, S.mock.attempts, S.student?.corrections);
@@ -41,15 +41,15 @@ const bodyOf = (type, b) => type === 'steps' ? h`<ol>${b.map(s => h`<li>${s}</li
 const textOf = (type, b) => type === 'steps' ? b.join(' ') : type === 'diagram' ? b.caption : b;
 
 const explain = c => h`${L.note && h`<div class="card"><p class="eyebrow">In one line</p><p class="prose">${c.idea}</p></div>`}
-  <article class="card"><h2 class="eyebrow" tabindex="-1" data-focus>${TYPE_NAMES[L.type]}</h2><div class="prose">${bodyOf(L.type, c.explanations[L.type])}</div>
+  <div class="seg" role="group" aria-label="Choose a kind of explanation">${TYPES.map(t => h`<button data-do="chooseType" data-arg="${t}" aria-pressed="${t === L.type}">${TYPE_NAMES[t]}</button>`)}</div>
+  <article class="card read"><h2 class="eyebrow" tabindex="-1" data-focus>${TYPE_NAMES[L.type]}</h2><div class="prose">${bodyOf(L.type, c.explanations[L.type])}</div>
     <div class="row"><button data-do="read">Read aloud</button><span id="read-note" class="small mute" role="status"></span></div>
     <details><summary>Why this explanation?</summary><p class="small">${L.why}</p></details></article>
-  <section aria-labelledby="q-sound"><h2 id="q-sound">How does this sound?</h2><div class="row">${Object.entries(FEEDBACK).map(([k, v]) => h`<button data-do="feedback" data-arg="${k}">${v}</button>`)}</div></section>
-  <details><summary>Choose a kind myself</summary><div class="chips">${TYPES.map(t => h`<button data-do="chooseType" data-arg="${t}">${TYPE_NAMES[t]}</button>`)}</div></details>`;
+  <section class="react" aria-labelledby="q-sound"><h2 id="q-sound">How does this sound?</h2><div class="cells">${Object.entries(FEEDBACK).map(([k, v]) => h`<button data-do="feedback" data-arg="${k}">${v}</button>`)}</div></section>`;
 
 const ask = () => h`<form class="card" data-submit="answer"><p class="eyebrow">${L.isNew ? 'A new situation' : 'You have seen this one before'}</p>
-  ${L.q.kind === 'choice' ? h`<fieldset><legend><h2 tabindex="-1" data-focus>${L.q.prompt}</h2></legend><br>${L.q.options.map((o, i) => h`<label class="opt"><input type="radio" name="a" value="${i}" required><span>${o}</span></label>`)}</fieldset>`
-    : h`<h2 tabindex="-1" data-focus id="qt">${L.q.prompt}</h2><br><textarea name="a" aria-labelledby="qt" aria-describedby="ah" required maxlength="400"></textarea><p id="ah" class="small mute">One or two sentences in English. A small neural network on this device checks it. It can be wrong, and it says “not sure” when it can’t tell.</p>`}
+  ${L.q.kind === 'choice' ? h`<fieldset><legend><h2 tabindex="-1" data-focus>${L.q.prompt}</h2></legend>${L.q.options.map((o, i) => h`<label class="opt"><input type="radio" name="a" value="${i}" required><span>${o}</span></label>`)}</fieldset>`
+    : h`<h2 tabindex="-1" data-focus id="qt">${L.q.prompt}</h2><textarea name="a" aria-labelledby="qt" aria-describedby="ah" required maxlength="400"></textarea><p id="ah" class="small mute">One or two sentences in English. A small neural network on this device checks it. It can be wrong, and it says “not sure” when it can’t tell.</p>`}
   <button class="primary">Check my answer</button> <button type="button" class="link" data-do="backToExplain">Show the explanation again</button></form>`;
 
 const VERDICT = { true: ['yes', 'That’s right.'], false: ['no', 'Not quite.'], null: ['', 'Not sure.'] };

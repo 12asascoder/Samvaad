@@ -9,6 +9,23 @@ const esc = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(esc).join(''
 export const h = (parts, ...vals) => new Safe(parts.reduce((o, p, i) => o + esc(vals[i - 1]) + p));
 export const raw = s => new Safe(s); // only for shipped content, never for student text
 
+const ICONS = {
+  learn: '<path d="M12 6.5C10 5 7 4.500 3.500 4.500v13C7 17.500 10 18 12 19.500c2-1.500 5-2 8.500-2v-13C17 4.500 14 5 12 6.500Zm0 0v13"/>',
+  express: '<path d="M4.500 5h15a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500H11l-4.500 3.500V17h-2A1.500 1.500 0 0 1 3 15.500v-9A1.500 1.500 0 0 1 4.500 5Z"/>',
+  prepare: '<path d="M5 6h14a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-11A1.500 1.500 0 0 1 5 6Zm-1.500 5h17M8 3.500V8m8-4.500V8"/>',
+  reflect: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/>',
+  speak: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
+  child: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.500c1.800 2.300 5.200 2.300 7 0M9 9.500v.5m6-.5v.5"/>',
+  skeptic: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 15.500h7M8 8.500l2.500 1M16 8l-2.500 1.500M9 11v.5m6-.5v.5"/>',
+  friend: '<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.300 2.200c-.7.300-1 .8-1 1.600m0 2.500v.3"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2m0 15v2M2.500 12h2m15 0h2M5.300 5.300l1.400 1.400m10.600 10.600 1.400 1.400m0-13.400-1.400 1.400M6.700 17.300l-1.400 1.400"/>',
+  moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>',
+};
+export const icon = k => raw(`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`);
+/** A concept's own diagram as a picture, without its labels. */
+export const thumb = c => raw(`<span class="thumb" aria-hidden="true">${c.explanations.diagram.svg.replace(' role="img"', '')}</span>`);
+export const themeSwitch = h`<div class="theme" role="group" aria-label="Appearance"><button type="button" data-theme-set="light" aria-label="Light">${icon('sun')}</button><button type="button" data-theme-set="dark" aria-label="Dark">${icon('moon')}</button></div>`;
+
 export const $ = (s, el = document) => el.querySelector(s);
 export const ME = 'me'; // one learner per browser profile
 export const S = { concepts: [], mock: { students: [], attempts: [] } }; // in-memory copy of the database

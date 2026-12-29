@@ -1,14 +1,19 @@
 // Express: explain an idea to three listeners with branching replies, then reflect.
-import { h, S, concept, save, say } from './ui.js';
+import { h, S, concept, save, say, icon, plural } from './ui.js';
 import { LISTENERS } from './content.js';
 
 const ABOUT = { child: 'About seven years old. Asks “why?” a lot.', skeptic: 'Polite, but wants reasons before agreeing.', friend: 'In your class, trying hard, and stuck.' };
 
-export const expressPage = () => h`<div class="page"><header><h1 tabindex="-1">Express</h1><p>Say an idea aloud, or explain it to someone who sees it differently.</p></header>
-  <ul class="list">${S.concepts.map(c => {
-    const n = k => S.speaking_sessions.filter(s => s.conceptId === c.id && s.kind === k).length;
-    return h`<li><div><h3>${c.title}</h3><p>${n('speak') + n('perspective') ? `Spoken ${n('speak')}×, listeners ${n('perspective')}×` : 'Not practised yet'}</p></div>
-      <div class="chips"><a class="btn" href="#/speak/${c.id}">Say it aloud</a>${Object.entries(LISTENERS).map(([k, v]) => h`<a class="btn" href="#/listen/${c.id}/${k}">${v}</a>`)}</div></li>`; })}</ul></div>`;
+let picked = null;
+export function expressPage() {
+  const recent = S.speaking_sessions.at(-1)?.conceptId ?? S.attempts.at(-1)?.conceptId, c = concept(picked ?? recent) ?? S.concepts[0];
+  const times = f => { const n = S.speaking_sessions.filter(s => s.conceptId === c.id && f(s)).length; return n ? `Done ${plural(n, 'time')}` : 'Not tried yet'; };
+  const way = (href, ic, title, about, n) => h`<a class="idea way" href="${href}">${icon(ic)}<h3>${title}</h3><p>${about}</p><p class="small mute">${n}</p></a>`;
+  return h`<div class="page"><header><h1 tabindex="-1">Express</h1><p>Say an idea aloud, or explain it to someone who sees it differently.</p></header>
+  <section><h2 id="which">Pick an idea</h2><div class="chips" role="group" aria-labelledby="which">${S.concepts.map(x => h`<button data-do="pickIdea" data-arg="${x.id}" aria-pressed="${x === c}">${x.title}</button>`)}</div></section>
+  <section><h2>Explain “${c.title.toLowerCase()}”</h2><div class="grid four">${way(`#/speak/${c.id}`, 'speak', 'Say it aloud', 'Practise on your own and hear how it sounded.', times(s => s.kind === 'speak'))}
+    ${Object.entries(LISTENERS).map(([k, v]) => way(`#/listen/${c.id}/${k}`, k, v, ABOUT[k], times(s => s.listener === k)))}</div></section></div>`;
+}
 
 export const listenerPicker = c => h`<div class="page narrow"><header><p class="eyebrow"><a href="#/express">Express</a></p><h1 tabindex="-1">Who will you explain ${c.title.toLowerCase()} to?</h1></header>
   <ul class="list">${Object.entries(LISTENERS).map(([k, v]) => h`<li><div><h3><a href="#/listen/${c.id}/${k}">${v}</a></h3><p>${ABOUT[k]}</p></div></li>`)}</ul></div>`;
@@ -39,18 +44,19 @@ function talk(c, l) {
   const n = l.nodes[P.node];
   P.choices ??= n.options.map(o => [Math.random(), o]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
   return h`${P.log.map(x => x.me ? me(x.t) : them(x.t))}${!P.first && them(n.says)}
-    ${n.options.length ? h`<section class="card"><h2 tabindex="-1" data-focus>${P.choices.length > 1 ? 'Which reply suits them?' : 'They need something else. Try this:'}</h2><br><div class="replies">${P.choices.map((o, i) => h`<button data-do="perspSay" data-arg="${i}">${o.say}</button>`)}</div></section>`
+    ${n.options.length ? h`<section class="card"><h2 tabindex="-1" data-focus>${P.choices.length > 1 ? 'Which reply suits them?' : 'They need something else. Try this:'}</h2><div class="replies">${P.choices.map((o, i) => h`<button data-do="perspSay" data-arg="${i}">${o.say}</button>`)}</div></section>`
       : h`<button class="primary" data-do="perspReflect" data-focus>Look back on the talk</button>`}`;
 }
-const reflect = () => h`<form class="card" data-submit="perspDone"><h2 tabindex="-1" data-focus>Look back</h2><br>
+const reflect = () => h`<form class="card" data-submit="perspDone"><h2 tabindex="-1" data-focus>Look back</h2>
   <div class="field"><label for="need">What did this listener need from you?</label><textarea id="need" name="need" required maxlength="1000"></textarea></div>
   <div class="field"><label for="again">Your first explanation. What would you change now?</label><textarea id="again" name="again" maxlength="2000">${P.text}</textarea></div>
   <button class="primary">Finish</button></form>`;
 const done = (c, l) => { const next = Object.keys(LISTENERS).find(k => k !== P.who && !S.speaking_sessions.some(s => s.kind === 'perspective' && s.conceptId === P.id && s.listener === k));
-  return h`<section class="card"><h2 tabindex="-1" data-focus>What they needed</h2><br><p class="eyebrow">You wrote</p><p>${P.saved.need}</p><p class="eyebrow">What the author had in mind</p><p>${l.need}</p><p class="small mute">These may differ, and yours may be just as good.</p></section>
+  return h`<section class="card"><h2 tabindex="-1" data-focus>What they needed</h2><p class="eyebrow">You wrote</p><p>${P.saved.need}</p><p class="eyebrow">What the author had in mind</p><p>${l.need}</p><p class="small mute">These may differ, and yours may be just as good.</p></section>
   <div class="row">${next && h`<a class="btn primary" href="#/listen/${c.id}/${next}">Now try the ${LISTENERS[next].toLowerCase()}</a>`}<a class="btn" href="#/express">Back to Express</a></div>`; };
 
 export const expressActions = {
+  pickIdea(id) { picked = id; return true; },
   perspText(form) { P.text = new FormData(form).get('t').trim(); if (!P.text) return false; P.log.push({ t: concept(P.id).listeners[P.who].nodes[P.node].says }, { me: 1, t: P.text }); P.step = 'talk'; P.first = true; return true; },
   perspSay(i) {
     const nodes = concept(P.id).listeners[P.who].nodes, o = P.choices[+i];

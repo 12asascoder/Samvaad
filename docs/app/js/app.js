@@ -1,5 +1,5 @@
 // Start-up, routing, event handling and installation.
-import { h, S, $, loadState, dialog, stopReading } from './ui.js';
+import { h, S, $, loadState, dialog, stopReading, icon, themeSwitch } from './ui.js';
 import { loadMock } from './seed.js';
 import { startBackground } from './background.js';
 import { learnPage, lessonPage, lessonActions, leaveLesson } from './lesson.js';
@@ -28,19 +28,21 @@ function view([page, a, b]) {
 }
 function render() {
   const parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0], moved = location.hash !== lastHash;
-  if (page && page !== 'welcome' && !S.student) return location.replace('#/welcome');
+  if (page && page !== 'welcome' && page !== 'about' && !S.student) return location.replace('#/welcome');
   if (moved) { leaveLesson(); leavePerspective(); leaveHome(); leaveSpeak(); stopReading(); if ($('#dlg').open) $('#dlg').close(); }
   lastHash = location.hash;
   const out = view(parts);
   if (!out) return location.replace('#/home');
   $('#main').innerHTML = out;
-  const shell = page && page !== 'welcome';
+  const shell = page && page !== 'welcome' && !!S.student;
+  document.body.dataset.page = page || 'intro';
   $('#top').hidden = $('#dock').hidden = !shell;
   $('#due').innerHTML = shell ? dueBar() : '';
   if (shell) {
-    $('#top').innerHTML = h`<a class="brand" href="#/home">Samvaad</a><div>${installButton()}</div>`;
+    $('#top').innerHTML = h`<a class="brand" href="#/home">Samvaad</a><div>${themeSwitch}${installButton()}</div>`;
+    dispatchEvent(new Event('themebuttons'));
     const on = SECTION[page] ?? page;
-    $('#dock').innerHTML = h`${Object.entries(DOCK).map(([k, v]) => h`<a href="#/${k}" ${k === on ? 'aria-current=page' : ''}>${v}</a>`)}`;
+    $('#dock').innerHTML = h`${Object.entries(DOCK).map(([k, v]) => h`<a href="#/${k}" ${k === on ? 'aria-current=page' : ''}>${icon(k)}<span>${v}</span></a>`)}`;
   }
   document.title = TITLES[page] ? `${TITLES[page]} · Samvaad` : 'Samvaad';
   if (moved) { scrollTo(0, 0); if (lastHash) $('#main h1')?.focus({ preventScroll: true }); }

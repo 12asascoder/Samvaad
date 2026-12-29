@@ -1,6 +1,6 @@
 # Facts for a teacher to verify
 
-Generated from `docs/js/content.js`. The lessons were written by an AI assistant and **no teacher has checked them**.
+Generated from `docs/app/js/content.js`. The lessons were written by an AI assistant and **no teacher has checked them**.
 Please also read the questions, listener dialogues and diagrams in the app itself.
 
 ## Pressure

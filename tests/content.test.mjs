@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CONCEPTS, TYPES, LISTENERS } from '../docs/js/content.js';
-import { contentRows, TABLES } from '../docs/js/db.js';
-import { mockRows } from '../docs/js/seed.js';
+import { CONCEPTS, TYPES, LISTENERS } from '../docs/app/js/content.js';
+import { contentRows, TABLES } from '../docs/app/js/db.js';
+import { mockRows } from '../docs/app/js/seed.js';
 
 test('10 concepts, each with 4 explanations, 5 questions, 3 listeners, key words and facts', () => {
   assert.equal(CONCEPTS.length, 10);
