@@ -42,7 +42,7 @@ export function patterns(d) {
   const spoke = d.sessions.filter(x => x.kind === 'speak' && x.metrics), persp = d.sessions.filter(x => x.kind === 'perspective');
   if (spoke.length) add('habits', 'habits:speaking', `You’ve practised speaking ${times(spoke.length)}, usually for about ${Math.round(median(spoke.map(x => x.metrics.speaking)))} seconds of talking.`,
     spoke.slice(-5).map(x => `${title(x.conceptId)}: ${x.metrics.pauses} pauses, longest ${x.metrics.longestPause.toFixed(1)} s (${day(x.at)})`), 'Measured from sound only. I don’t know what you said.');
-  if (persp.length) add('habits', 'habits:perspective', `You’ve explained ideas to other listeners ${times(persp.length)}.`, persp.slice(-5).map(x => `${title(x.conceptId)}, ${x.listenerName} (${day(x.at)})`));
+  if (persp.length) add('habits', 'habits:perspective', `You’ve done practice rounds ${times(persp.length)}.`, persp.slice(-5).map(x => `${title(x.conceptId)}, ${x.listenerName} (${day(x.at)})`));
   for (const c of d.concepts) {
     const m = d.masteryOf(c.id);
     if (m.n) add('mastery', `mastery:${c.id}`, `${c.title}: ${masteryLabel(m)} (estimate ${Math.round(m.pKnow * 100)}%).`,
@@ -71,7 +71,7 @@ export function forget(id, d) {
 export const laterSlot = now => { const d = new Date(now); d.setHours(d.getHours() + 1, d.getMinutes() < 30 ? 30 : 60, 0, 0); return +d; };
 export const MINUTES = 15;
 
-export const KINDS = { review: 'Review', refresh: 'Refresh', learn: 'Learn', speak: 'Practise saying', perspective: 'Explain to a listener' };
+export const KINDS = { review: 'Review', refresh: 'Refresh', learn: 'Learn', speak: 'Practise saying', perspective: 'Practice round' };
 export const planLink = p => ({ speak: '#/speak/', perspective: '#/listen/' })[p.kind] ? `${({ speak: '#/speak/', perspective: '#/listen/' })[p.kind]}${p.conceptId}` : `#/learn/${p.conceptId}`;
 
 /** One suggestion with its reason, or null. Skips anything answered today or already planned. */
@@ -88,7 +88,7 @@ export function suggest(d, now) {
     push('refresh', k, `You did well on it, but your last answer was ${Math.floor((now - a.at(-1).at) / 864e5)} days ago. Coming back after a gap helps memory.`));
   const good = info.filter(x => x.m.n >= 2 && x.m.pKnow >= 0.6);
   good.filter(({ k }) => !has('speak', k.id)).forEach(({ k }) => push('speak', k, 'You’re answering its questions well, but you haven’t practised saying it aloud.'));
-  good.filter(({ k }) => !has('perspective', k.id)).forEach(({ k }) => push('perspective', k, 'You know it fairly well, and you haven’t yet explained it to a different kind of listener.'));
+  good.filter(({ k }) => !has('perspective', k.id)).forEach(({ k }) => push('perspective', k, 'You know it fairly well, and you haven’t faced an examiner or interviewer on it yet.'));
   const fresh = info.find(x => !x.m.n && !d.attempts.some(a => a.conceptId === x.k.id));
   if (fresh) push('learn', fresh.k, `You haven’t started it, and it’s next in the list.${d.student?.goal ? ` You told me your goal is “${d.student.goal}”.` : ''}`);
   const next = c.find(x => !d.suggestions.some(s => s.key === x.key && s.day === today) && !d.plans.some(p => p.key === x.key && p.status === 'planned'));

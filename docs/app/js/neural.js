@@ -59,6 +59,6 @@ export const SURE = 0.85;
 export function check(model, text) {
   const l = judge(model.lr, text), x = encode(text);
   const n = model.nets.reduce((s, net) => s + forward(unpack(net), x).p, 0) / model.nets.length;
-  const p = (l.p + n) / 2, lost = l.known < 1 || l.coverage < 0.2 || l.flipped;
+  const p = (l.p + n) / 2, lost = /^\W*(i\s+)?(do\s*n.?t|do not) know\b|^\W*(idk|no idea|not sure)\b/i.test(text) || l.known < 1 || l.coverage < 0.2 || l.flipped;
   return { verdict: !lost && p >= SURE ? 'correct' : !lost && p <= 1 - SURE ? 'incorrect' : 'unsure', p };
 }

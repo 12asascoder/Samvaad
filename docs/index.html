@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Samvaad: one idea, many ways in</title>
-<meta name="description" content="Samvaad explains Class 8 science four ways, lets you practise explaining it, and keeps everything on your own device.">
+<meta name="description" content="Core computer science for BTech exams, technical rounds and interviews. Four explanations of every idea, practice rounds, and everything stays on your device.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="app/icons/icon-192.png">
 <link rel="apple-touch-icon" href="app/icons/icon-192.png">
@@ -16,33 +16,38 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <a class="brand" href="#top">Samvaad</a>
-  <nav aria-label="Page"><a href="#ways">Explanations</a><a href="#check">Answers</a><a href="#express">Practice</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav>
+  <nav aria-label="Page"><a href="#ways">Explanations</a><a href="#topics">Topics</a><a href="#check">Answers</a><a href="#express">Interviews</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav>
   <a class="btn small" href="app/">Open Samvaad</a>
 </header>
 
 <main id="main">
 <section class="hero" id="top">
-  <canvas aria-hidden="true"></canvas>
-  <div>
-    <h1>Meet Samvaad.</h1>
-    <p>One idea, many ways in.</p>
-    <a class="btn" href="app/">Open Samvaad</a>
+  <div class="gate">
+    <canvas aria-hidden="true"></canvas>
+    <div class="hall" aria-hidden="true"><div class="world"></div></div>
+    <div class="hello">
+      <h1>Meet Samvaad.</h1>
+      <p>One idea, many ways in.</p>
+      <a class="btn" href="app/">Open Samvaad</a>
+      <p class="under">For BTech exams, technical rounds and interviews.</p>
+    </div>
+    <div class="dawn" aria-hidden="true"></div>
   </div>
-  <p class="under">Class 8 science, on your own device.</p>
 </section>
 
-<section class="say"><p class="fill">The first explanation doesn’t always land. So Samvaad keeps four of each, asks how it sounded, and learns which ones help you get the next question right.</p></section>
-
-<section class="shots" aria-label="Samvaad on a computer and a phone">
-  <figure class="laptop"><img class="on-light" src="assets/learn-light.webp" width="1800" height="1125" alt="The Learn page: science ideas as cards, each with its own diagram and progress"><img class="on-dark" src="assets/learn-dark.webp" width="1800" height="1125" alt="The Learn page in dark mode"></figure>
-  <figure class="phone"><img class="on-light" src="assets/phone-light.webp" width="780" height="1600" alt="A lesson on reflection of light, shown as a diagram"><img class="on-dark" src="assets/phone-dark.webp" width="780" height="1600" alt="A lesson on reflection of light in dark mode"></figure>
-</section>
+<section class="say"><p class="fill">Knowing it isn’t the same as explaining it. Samvaad teaches each idea four ways, tests you on a new problem, then sits you in front of an examiner and an interviewer.</p></section>
 
 <section class="tour" id="ways">
   <div class="stage">
-    <div class="menu"><h2>Four ways in.</h2><p>One idea, pressure, told four ways.</p><div id="kinds"></div></div>
-    <div class="panel" id="panel" aria-live="polite"></div>
+    <div class="menu"><h2>Four ways in.</h2><p>One idea, deadlock, told four ways.</p><div id="kinds"></div></div>
+    <div class="panel" id="panel"><div class="block"></div></div>
   </div>
+</section>
+
+<section class="wide" id="topics">
+  <h2>The core ten.</h2>
+  <p class="lead">Topics that matter in the exam hall and in the interview room.</p>
+  <ul class="topics"></ul>
 </section>
 
 <section class="wide" id="check">
@@ -60,9 +65,9 @@
 </section>
 
 <section class="wide" id="express">
-  <h2>Now explain it to a skeptic.</h2>
-  <p class="lead">Or a curious child, or a friend who’s stuck. Each one needs different words. That’s the practice.</p>
-  <div class="seg" role="group" aria-label="Choose a listener"></div>
+  <h2>Then face the interviewer.</h2>
+  <p class="lead">A viva examiner wants definitions. A technical interviewer wants your reasoning. HR wants a true story, without jargon. Practise all three.</p>
+  <div class="seg" role="group" aria-label="Choose a round"></div>
   <div class="chat" aria-live="polite"></div>
 </section>
 
@@ -70,7 +75,7 @@
   <article class="b2"><div class="wave" aria-hidden="true"></div><h3>Hear how you sound.</h3><p>Talking time, pauses and volume, measured on your device. It never claims to know what you meant.</p></article>
   <article><h3>See what it knows.</h3><p>Every pattern comes with its evidence. Correct it, or delete it.</p><ul class="mini" aria-hidden="true"><li>What helps you answer</li><li>What you like</li><li>Your habits</li></ul></article>
   <article><h3>It asks first.</h3><p>One suggestion, with its reason. Nothing happens until you say yes.</p><div class="ask" aria-hidden="true"><b>Yes</b><i>Change it</i><i>Not now</i></div></article>
-  <article class="b2"><h3>Works without internet.</h3><p>Open it once while you’re online. After that it runs on a bus, in a village or on a plane.</p><svg class="plane" viewBox="0 0 400 90" aria-hidden="true"><path class="trail" d="M10 78C120 74 200 60 322 26"/><path d="M322 26l44-13c8-2 13 4 5 8l-40 19-26 24-8 1 12-25-22 8-10 10-6 1 6-17-8-11 6-1 11 6Z"/></svg></article>
+  <article class="b2"><h3>Works without internet.</h3><p>Open it once while you’re online. After that it runs on a bus, at home or on a plane.</p><svg class="plane" viewBox="0 0 400 90" aria-hidden="true"><path class="trail" d="M10 78C120 74 200 60 322 26"/><path d="M322 26l44-13c8-2 13 4 5 8l-40 19-26 24-8 1 12-25-22 8-10 10-6 1 6-17-8-11 6-1 11 6Z"/></svg></article>
 </section>
 
 <section class="privacy" id="privacy">
@@ -82,14 +87,16 @@
 <section class="wide" id="install">
   <h2>Keep it close.</h2>
   <p class="lead">Install Samvaad and it opens like any other app.</p>
-  <ol class="steps"><li><h3>iPhone and iPad</h3><p>Open Samvaad in Safari. Tap Share, then “Add to Home Screen”.</p></li><li><h3>Android</h3><p>Open Samvaad in Chrome. Tap “Install Samvaad”.</p></li><li><h3>Computer</h3><p>Open Samvaad in Chrome or Edge. Click “Install Samvaad”.</p></li></ol>
+  <ol class="installs"><li><h3>iPhone and iPad</h3><p>Open Samvaad in Safari. Tap Share, then “Add to Home Screen”.</p></li><li><h3>Android</h3><p>Open Samvaad in Chrome. Tap “Install Samvaad”.</p></li><li><h3>Computer</h3><p>Open Samvaad in Chrome or Edge. Click “Install Samvaad”.</p></li></ol>
   <a class="btn" href="app/">Open Samvaad</a>
 </section>
 
 <section class="faq" id="questions">
   <h2>Questions.</h2>
-  <details><summary>Who is it for?</summary><p>Students learning Class 8 science. It covers ten ideas, from pressure and friction to cells and the phases of the Moon.</p></details>
-  <details><summary>Has a teacher checked the lessons?</summary><p>Not yet. An AI assistant wrote them. Every fact that needs checking is listed in the app, so a teacher can go through them.</p></details>
+  <details><summary>Who is it for?</summary><p>BTech students, above all in computer science and IT, preparing for semester exams, vivas and placement interviews.</p></details>
+  <details><summary>Does it cover my whole syllabus?</summary><p>No. It covers ten core topics, so use it alongside your syllabus and past papers. It can’t promise marks or a job.</p></details>
+  <details><summary>Are the interviewers real?</summary><p>No. Their questions and replies were written in advance. You choose between replies and see how each one lands, and nobody marks what you type.</p></details>
+  <details><summary>Has a teacher checked the lessons?</summary><p>Not yet. An AI assistant wrote them. Every fact that needs checking is listed in the app, so a professor can go through them.</p></details>
   <details><summary>Does it work in Hindi or other languages?</summary><p>Not yet. Lessons are in English, and answers in other languages get “not sure”.</p></details>
   <details><summary>Can the checker be wrong?</summary><p>Yes. It follows wording, not reasoning. If it gets yours wrong, press “The checker got this wrong” and that verdict stops counting.</p></details>
   <details><summary>Does it understand what I say?</summary><p>No. It measures how you spoke, and can listen for a few key words you’ve recorded yourself. It can’t tell whether you were right.</p></details>
@@ -102,7 +109,7 @@
   <div class="cols">
     <div class="motto"><p class="serif">One idea,<br>many ways in</p><p class="fine">© 2026 Samvaad.</p>
       <div class="theme" role="group" aria-label="Appearance"><button type="button" data-theme-set="light" aria-label="Light"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2m0 15v2M2.500 12h2m15 0h2M5.300 5.300l1.400 1.400m10.600 10.600 1.400 1.400m0-13.400-1.400 1.400M6.700 17.300l-1.400 1.400"/></svg></button><button type="button" data-theme-set="dark" aria-label="Dark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/></svg></button></div></div>
-    <nav aria-label="Explore"><h2>Explore</h2><a href="#ways">Explanations</a><a href="#check">Answers</a><a href="#express">Practice</a><a href="#questions">Questions</a></nav>
+    <nav aria-label="Explore"><h2>Explore</h2><a href="#ways">Explanations</a><a href="#topics">Topics</a><a href="#check">Answers</a><a href="#express">Interviews</a><a href="#questions">Questions</a></nav>
     <nav aria-label="Samvaad"><h2>Samvaad</h2><a href="app/">Open the app</a><a href="#install">Install</a><a href="app/#/about">How it works</a></nav>
     <nav aria-label="Trust"><h2>Trust</h2><a href="#privacy">Privacy</a><a href="app/#/about">Facts to verify</a><a href="app/#/reflect">Delete my data</a><a href="https://github.com/12asascoder/Samvaad" rel="noreferrer">Source code</a></nav>
   </div>

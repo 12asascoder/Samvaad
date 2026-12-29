@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Samvaad",
   "short_name": "Samvaad",
-  "description": "Learn one idea in different ways and practise explaining it. Everything stays on your device.",
+  "description": "Core computer science for BTech exams, technical rounds and interviews. Everything stays on your device.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

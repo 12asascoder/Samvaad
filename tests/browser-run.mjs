@@ -29,7 +29,7 @@ const dir = await mkdtemp(path.join(tmpdir(), 'samvaad-'));
 const mic = [];
 if (process.platform === 'darwin') { // spoken audio for the fake microphone
   const wav = path.join(dir, 'mic.wav');
-  if (spawnSync('say', ['-o', wav, '--data-format=LEI16@16000', 'pressure [[slnc 1700]]']).status === 0) {
+  if (spawnSync('say', ['-o', wav, '--data-format=LEI16@16000', 'deadlock [[slnc 1700]]']).status === 0) {
     const b = await readFile(wav), o = b.indexOf('data') + 8; // rewrite with a plain header, which Chrome needs
     await writeFile(wav, Buffer.from(encodeWav(Float32Array.from({ length: (b.length - o) >> 1 }, (_, i) => b.readInt16LE(o + i * 2) / 32768))));
     mic.push(`--use-file-for-fake-audio-capture=${wav}`);

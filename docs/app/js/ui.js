@@ -7,6 +7,8 @@ const esc = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(esc).join(''
   String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** Every ${value} is escaped unless it is itself h`…` or raw(…). */
 export const h = (parts, ...vals) => new Safe(parts.reduce((o, p, i) => o + esc(vals[i - 1]) + p));
+/** Curly quotes for running text. */
+export const curly = s => s.replace(/'/g, '’').replace(/"([^"]*)"/g, '“$1”');
 export const raw = s => new Safe(s); // only for shipped content, never for student text
 
 const ICONS = {
@@ -15,9 +17,9 @@ const ICONS = {
   prepare: '<path d="M5 6h14a1.500 1.500 0 0 1 1.500 1.500v11A1.500 1.500 0 0 1 19 20H5a1.500 1.500 0 0 1-1.500-1.500v-11A1.500 1.500 0 0 1 5 6Zm-1.500 5h17M8 3.500V8m8-4.500V8"/>',
   reflect: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.700-6 7.500-6s6.800 2 7.500 6"/>',
   speak: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>',
-  child: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 14.500c1.800 2.300 5.200 2.300 7 0M9 9.500v.5m6-.5v.5"/>',
-  skeptic: '<circle cx="12" cy="12" r="8.500"/><path d="M8.500 15.500h7M8 8.500l2.500 1M16 8l-2.500 1.500M9 11v.5m6-.5v.5"/>',
-  friend: '<circle cx="12" cy="12" r="8.500"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.300 2.200c-.7.300-1 .8-1 1.600m0 2.500v.3"/>',
+  examiner: '<path d="M7 5h10a1.500 1.500 0 0 1 1.500 1.500v13A1.500 1.500 0 0 1 17 21H7a1.500 1.500 0 0 1-1.500-1.500v-13A1.500 1.500 0 0 1 7 5Zm2.500-2h5v4h-5V3ZM9 14l2 2 4-4.500"/>',
+  interviewer: '<path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.500 5l-3 14"/>',
+  hr: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.5-3.500 3-5.500 6.500-5.500s6 2 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400m2 3c2 .8 3.200 2.400 3.500 4.800"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.500v2m0 15v2M2.500 12h2m15 0h2M5.300 5.300l1.400 1.400m10.600 10.600 1.400 1.400m0-13.400-1.400 1.400M6.700 17.300l-1.400 1.400"/>',
   moon: '<path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500Z"/>',
 };
@@ -36,7 +38,8 @@ export async function loadState() {
   S.student = await db.get('students', ME);
   await Promise.all(MINE.map(refresh));
 }
-export const refresh = async t => { S[t] = await db.all(t); };
+// Rows about lessons that no longer exist (from an older version of the content) are ignored.
+export const refresh = async t => { S[t] = (await db.all(t)).filter(r => !r.conceptId || concept(r.conceptId)); };
 export async function save(table, row) {
   row = { studentId: ME, isMock: false, at: Date.now(), ...row };
   const id = await db.put(table, row);
@@ -64,6 +67,8 @@ export function dialog(title, body, buttons = h`<button class="primary" data-do=
 }
 export const fmtDate = t => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 export const fmtWhen = t => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+/** "Hash tables" → "hash tables", but "TCP and UDP" stays as it is. */
+export const lower = s => /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s;
 export const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 export function download(name, type, text) {

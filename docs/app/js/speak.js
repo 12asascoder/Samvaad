@@ -1,5 +1,5 @@
 // Say it aloud: microphone consent, key-word samples, recording, measurements.
-import { h, S, $, concept, save, remove, dialog, say, plural } from './ui.js';
+import { h, S, $, concept, save, remove, dialog, say, plural, lower } from './ui.js';
 import { record, measure, spot, makeTemplate, wav } from './voice.js';
 import { dayPart } from './agent.js';
 
@@ -14,7 +14,7 @@ export function speakPage(id) {
   const c = concept(id);
   if (!c) return null;
   V ??= { id, phase: 'idle' };
-  return h`<div class="page narrow"><header><p class="eyebrow"><a href="#/express">Express</a> · ${c.title}</p><h1 tabindex="-1">Say it aloud</h1><p>Explain ${c.title.toLowerCase()} in your own words, as if to a friend.</p></header>
+  return h`<div class="page narrow"><header><p class="eyebrow"><a href="#/express">Express</a> · ${c.title}</p><h1 tabindex="-1">Say it aloud</h1><p>Explain ${lower(c.title)} in your own words, as if an interviewer had just asked.</p></header>
     ${V.phase === 'rec' ? recording() : V.metrics ? result(c) : start(c)}
     <section class="card"><h2>Key words</h2><p class="mute">Record each word three times and I can listen for it when you practise. I compare sounds only, so I can miss words or mistake others for them.</p>
       <ul class="list">${c.keywords.map(w => { const n = samples(w).length; return h`<li><div><h3>${w}</h3><p>${n >= 3 ? 'Ready: 3 samples' : `${n} of 3 samples`}</p></div><div class="chips">
@@ -32,7 +32,7 @@ function result(c) {
     <p class="mute small">Volume is relative to the loudest your microphone can record (0 dB), so compare it only with your own recordings on this device. Pauses aren’t bad: they give people time to think.</p>
     ${V.heard ? h`<h3>Key words I listened for</h3>${Object.entries(V.heard).map(([w, r]) => h`<p>“${w}”: ${r.hits ? `something sounded like it about ${plural(r.hits, 'time')}` : 'no close match'}${!r.clear ? '. Your samples of this word vary, or sound close to another key word, so treat this as a guess' : ''}</p>`)}` : h`<p>No key words were checked, because none has 3 samples yet.</p>`}
     <audio controls src="${V.url}"></audio>
-    <div class="row">${V.kept ? h`<span class="gold-t">Recording kept on this device.</span><button data-do="unkeep">Delete recording</button>` : h`<button data-do="keep">Keep recording</button>`}<button class="primary" data-do="again">Try again</button><a class="btn" href="#/listen/${c.id}">Explain it to a listener</a></div></section>`;
+    <div class="row">${V.kept ? h`<span class="gold-t">Recording kept on this device.</span><button data-do="unkeep">Delete recording</button>` : h`<button data-do="keep">Keep recording</button>`}<button class="primary" data-do="again">Try again</button><a class="btn" href="#/listen/${c.id}">Practise a round</a></div></section>`;
 }
 // Samvaad asks in its own words first. The browser then asks as well.
 function allowed(next, arg) {

@@ -5,12 +5,12 @@ import { masteryOf } from '../docs/app/js/engine.js';
 import { CONCEPTS } from '../docs/app/js/content.js';
 
 const NOW = +new Date(2026, 5, 10, 16, 0);
-const A = (id, o = {}) => ({ id, conceptId: 'friction', questionId: 'friction:' + id, kind: 'choice', correct: true, isNew: true, rewards: true, explanationType: 'story', at: NOW - 3600e3, dayPart: 'afternoon', ms: 20000, ...o });
+const A = (id, o = {}) => ({ id, conceptId: 'hashing', questionId: 'hashing:' + id, kind: 'choice', correct: true, isNew: true, rewards: true, explanationType: 'story', at: NOW - 3600e3, dayPart: 'afternoon', ms: 20000, ...o });
 const D = o => { const d = { student: { corrections: {} }, concepts: CONCEPTS, attempts: [], feedback: [], sessions: [], suggestions: [], plans: [], ...o }; d.masteryOf = id => masteryOf(d.attempts, id); return d; };
 
 test('no data, no claims', () => assert.deepEqual(patterns(D()), []));
 test('liking and helping are separate patterns and can disagree; every pattern has evidence', () => {
-  const p = patterns(D({ attempts: [A(1, { correct: false }), A(2, { correct: false }), A(3)], feedback: [1, 2, 3].map(id => ({ id, explanationType: 'story', answer: 'sense', conceptId: 'friction', at: NOW, chosenBy: 'student' })) }));
+  const p = patterns(D({ attempts: [A(1, { correct: false }), A(2, { correct: false }), A(3)], feedback: [1, 2, 3].map(id => ({ id, explanationType: 'story', answer: 'sense', conceptId: 'hashing', at: NOW, chosenBy: 'student' })) }));
   assert.match(p.find(x => x.id === 'helps:story').text, /1 of 3/);
   assert.match(p.find(x => x.id === 'likes:story').text, /makes sense” 3 times/);
   assert.ok(p.every(x => x.evidence.length));
@@ -23,24 +23,24 @@ test('deleting a pattern removes the data under it', () => {
   assert.deepEqual(forget('likes:story', d).remove.feedback, [5]);
   assert.equal(forget('told:name', d).student.name, '');
   const t = forget('habits:time', d).attempts[0]; assert.equal(t.dayPart, null); assert.equal(new Date(t.at).getHours(), 0);
-  assert.deepEqual(forget('mastery:friction', d).remove.attempts, [1]);
+  assert.deepEqual(forget('mastery:hashing', d).remove.attempts, [1]);
 });
 test('suggestions: one at a time, with a reason, weakest idea first', () => {
-  assert.equal(suggest(D(), NOW).key, 'learn:pressure');
+  assert.equal(suggest(D(), NOW).key, 'learn:complexity');
   const s = suggest(D({ attempts: [A(1, { correct: false })] }), NOW);
-  assert.equal(s.key, 'review:friction'); assert.match(s.reason, /1 of your 1 checked answer /);
+  assert.equal(s.key, 'review:hashing'); assert.match(s.reason, /1 of your 1 checked answer /);
 });
 test('a dismissed suggestion stays away that day and may return the next', () => {
-  const dismissed = D({ suggestions: [{ key: 'learn:pressure', day: localDay(NOW), status: 'dismissed' }] });
-  assert.notEqual(suggest(dismissed, NOW)?.key, 'learn:pressure');
-  assert.equal(suggest(dismissed, NOW + 864e5).key, 'learn:pressure');
-  assert.notEqual(suggest(D({ plans: [{ key: 'learn:pressure', status: 'planned' }] }), NOW)?.key, 'learn:pressure');
+  const dismissed = D({ suggestions: [{ key: 'learn:complexity', day: localDay(NOW), status: 'dismissed' }] });
+  assert.notEqual(suggest(dismissed, NOW)?.key, 'learn:complexity');
+  assert.equal(suggest(dismissed, NOW + 864e5).key, 'learn:complexity');
+  assert.notEqual(suggest(D({ plans: [{ key: 'learn:complexity', status: 'planned' }] }), NOW)?.key, 'learn:complexity');
 });
 test('strong ideas lead to speaking, then listeners, then a refresh after a gap', () => {
   const attempts = [A(1), A(2), A(3)];
-  assert.equal(suggest(D({ attempts }), NOW).key, 'speak:friction');
-  assert.equal(suggest(D({ attempts, sessions: [{ kind: 'speak', conceptId: 'friction' }] }), NOW).key, 'perspective:friction');
-  assert.equal(suggest(D({ attempts }), NOW + 5 * 864e5).key, 'refresh:friction');
+  assert.equal(suggest(D({ attempts }), NOW).key, 'speak:hashing');
+  assert.equal(suggest(D({ attempts, sessions: [{ kind: 'speak', conceptId: 'hashing' }] }), NOW).key, 'perspective:hashing');
+  assert.equal(suggest(D({ attempts }), NOW + 5 * 864e5).key, 'refresh:hashing');
 });
 test('suggestions are for now, whenever the student is on their device', () => {
   const s = suggest(D(), NOW); assert.equal(s.startsAt, NOW);

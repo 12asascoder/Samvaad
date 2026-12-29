@@ -1,11 +1,15 @@
 // Deliberately awkward answers: negations, reversed claims, typos, gibberish. [question, 1 = right, text]
-// Never add these to the training set; they show where the classifier breaks.
+// Never add these to the training set; they show where the checker breaks.
 export const TRICKY = [
-['pressure',0,'the camel has less pressure because it is lighter'],['pressure',0,'camels feet are small so there is more pressure'],['pressure',0,'the pressure is not less because the area is large'],['pressure',1,'the camels preasure is less becuase of large area of feet'],
-['pressure',0,'the horse has wide feet which spread its weight'],['friction',0,'powder does not reduce friction'],['friction',0,'there is no less friction, the powder pushes it'],['friction',1,'becuase the frictoin is reduced'],
-['friction',0,'powder increases friction so it slides further'],['sound',0,'there is air in space but it is thin'],['sound',0,'sound can travel through a vacuum but he was not listening'],['sound',1,'no medium'],
-['reflection',0,'ripples make the water smooth so light scatters'],['reflection',1,'diffused reflection happens on the wavy water'],['combustion',0,'the lid gives oxygen'],['combustion',0,'the lid does not stop oxygen'],['combustion',1,'no oxygen gets in'],
-['microbes',0,'yeast makes oxygen gas bubbles'],['microbes',1,'yeast releases gas'],['cells',0,'the cell wall is not strong and gives no support'],['cells',1,'gives shape'],['static',1,'static electricity'],['static',0,'there is no static electricity it is fire'],
-['density',0,'the ship has more density than water'],['density',0,'the nail is less dense than water and the ship is more dense'],['density',1,'ship has air in it so less dense'],['moon',0,'earth shadow covers the lit half of the moon'],['moon',1,'it is not the earths shadow we only see part of the lit side'],['moon',1,'not shadow'],
-['moon',0,'asdf qwer zxcv'],['sound',0,'i dont know'],['pressure',0,'pressure'],['pressure',0,'friction makes the light go'],
+['complexity',0,'it does not halve the items, it checks all of them'],['complexity',0,'each step doubles the number of items left'],['complexity',1,'evry step removes haf of the items'],['complexity',0,'the items are halved so it takes n steps'],
+['hashing',0,'there are no collisions so it takes O(n)'],['hashing',1,'many colisions in the same bucket'],['hashing',0,'each key has its own bucket so we check them one by one'],['hashing',1,'not every key gets its own bucket'],
+['dp',0,'it does not store results so it is fast'],['dp',0,'memoisation computes every subproblem again and again'],['dp',1,'it doesnt compute the same thing twice'],
+['threads',0,'threads do not share the address space'],['threads',0,'processes share memory but threads do not'],['threads',1,'no need to swich the address space'],
+['deadlock',0,'a circular wait forms so there is no deadlock'],['deadlock',1,'cirular wait is not possible'],['deadlock',0,'the same order makes a cycle'],
+['paging',0,'a page fault does not happen'],['paging',0,'the page is moved from ram to disk'],['paging',1,'page falt'],['paging',1,'it is not found so the os loads it from the disk'],
+['normalisation',0,'the teacher is stored once so it is inconsistent'],['normalisation',1,'not all rows may get updated'],
+['indexing',0,'the index does not need to be updated'],['indexing',1,'indx must be updated as well'],['indexing',0,'the index is updated for you so there is no extra work'],
+['tcp',0,'udp resends lost packets so there is no delay'],['tcp',0,'tcp has less delay than udp'],['tcp',1,'udp does not wait'],
+['polymorphism',0,'not circle, shape draw runs'],['polymorphism',1,'not shape, it is the circle one'],['polymorphism',0,'circle draw because the variable type is shape'],
+['tcp',0,'asdf qwer zxcv'],['deadlock',0,'i dont know'],['paging',0,'paging'],['hashing',0,'deadlock makes the packet go'],
 ];

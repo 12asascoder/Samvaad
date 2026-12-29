@@ -28,7 +28,7 @@ function view([page, a, b]) {
 }
 function render() {
   const parts = location.hash.replace(/^#\/?/, '').split('/'), page = parts[0], moved = location.hash !== lastHash;
-  if (page && page !== 'welcome' && page !== 'about' && !S.student) return location.replace('#/welcome');
+  if (page && page !== 'welcome' && page !== 'about' && !S.student) { if (page !== 'home') S.wanted = location.hash; return location.replace('#/welcome'); }
   if (moved) { leaveLesson(); leavePerspective(); leaveHome(); leaveSpeak(); stopReading(); if ($('#dlg').open) $('#dlg').close(); }
   lastHash = location.hash;
   const out = view(parts);

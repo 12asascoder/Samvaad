@@ -75,8 +75,8 @@ test('answer checker: few confident mistakes, and the network earns its place on
   assert.ok(score(TRICKY, check).wrong <= 3);
 });
 test('shipped word model matches the training script', () => {
-  const t = TRAINING.pressure;
-  assert.deepEqual(train([...t.yes.map(x => [x, 1]), ...t.no.map(x => [x, 0])]), MODELS.pressure.lr);
+  const t = TRAINING.complexity;
+  assert.deepEqual(train([...t.yes.map(x => [x, 1]), ...t.no.map(x => [x, 0])]), MODELS.complexity.lr);
 });
 test('neural network: backpropagation can learn XOR, which a linear model cannot; packing barely changes it', () => {
   const rows = [['apple', 1], ['banana', 1], ['apple banana', 0], ['grape', 0]], many = Array(40).fill(rows).flat();

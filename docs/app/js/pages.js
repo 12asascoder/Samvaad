@@ -41,7 +41,7 @@ export function homePage() {
   const tile = (k, t, d) => h`<a class="tile" href="#/${k}">${icon(k)}<h3>${t}</h3><p>${d}</p></a>`;
   return h`<div class="page"><header><h1 tabindex="-1">${greeting()}${S.student.name && `, ${S.student.name}`}</h1><p>What would you like to work on?</p></header>
   ${suggestionCard()}
-  <nav class="tiles" aria-label="Sections">${tile('learn', 'Learn', 'One idea, explained four ways.')}${tile('express', 'Express', 'Say it aloud, or to someone new.')}${tile('prepare', 'Prepare', 'Plan when to study.')}${tile('reflect', 'Reflect', 'What I know about you.')}</nav>
+  <nav class="tiles" aria-label="Sections">${tile('learn', 'Learn', 'One idea, explained four ways.')}${tile('express', 'Express', 'Practise a viva, technical or HR round.')}${tile('prepare', 'Prepare', 'Plan when to study.')}${tile('reflect', 'Reflect', 'What I know about you.')}</nav>
   <section><h2>Samvaad noticed</h2>${seen.length ? h`<ul class="list">${seen.map(p => h`<li><div><h3>${p.text}</h3><p>${p.note}</p></div></li>`)}</ul>` : h`<p class="empty">Nothing yet. I’ll only write here what your own answers show.</p>`}</section></div>`;
 }
 export function dueBar() {
@@ -123,10 +123,11 @@ export const aboutPage = () => h`<div class="page narrow"><header>${!S.student &
   <section class="card"><h2>What it can’t do</h2><ul>
     <li>No teacher has checked the lessons yet. The facts to verify are listed below.</li>
     <li>It can’t understand speech. It measures volume, pauses and talking time, and compares sounds with your own samples of a few key words. It never knows whether what you said is right.</li>
-    <li>Short typed answers are judged by a small neural network and a simpler word model, both trained only on examples written for this app. On ${EVAL.blind.total} new answers written before the network existed, they got ${EVAL.blind.right} right and ${EVAL.blind.wrong} wrong, and said “not sure” to ${EVAL.blind.unsure}. The same author wrote those, so expect worse with real students. It follows wording, not reasoning.</li>
+    <li>Short typed answers are judged by a small neural network and a simpler word model, both trained only on examples written for this app. On ${EVAL.blind.total} answers kept out of training, they got ${EVAL.blind.right} right and ${EVAL.blind.wrong} wrong, and said “not sure” to ${EVAL.blind.unsure}. The same author wrote those, so expect worse with real students. It follows wording, not reasoning.</li>
     <li>It judges answers in English. It doesn’t detect moods or emotions, and it only knows how you feel about an explanation if you press a button.</li>
     <li>Mastery and “what helps” are estimates from few answers, with settings chosen by hand.</li>
-    <li>The listeners’ replies are written in advance.</li>
+    <li>The examiner’s and interviewers’ replies are written in advance. They don’t react to what you type.</li>
+    <li>It covers ten topics, not a whole syllabus, and can’t promise marks or a job.</li>
     <li>Reminders and alerts work only while Samvaad is open. Your calendar can remind you when it’s closed.</li>
     <li>Browsers can clear stored data, for example when space is low or after long disuse. Installing the app lowers that risk.</li></ul></section>
   <section class="card"><h2>Your data</h2><p>There are no accounts, analytics or outside services. The page tells the browser to block connections to any other server. Your web host can still see that someone downloaded the app’s files.</p></section>
@@ -139,8 +140,8 @@ const setPlan = async (id, status) => { const p = S.plans.find(x => x.id === +id
 const tidy = f => ({ name: f.get('name').trim(), goal: f.get('goal').trim() });
 
 export const pageActions = {
-  async welcome(form) { await saveStudent(tidy(new FormData(form))); location.hash = '#/home'; },
-  async skipWelcome() { await saveStudent({}); location.hash = '#/home'; },
+  async welcome(form) { await saveStudent(tidy(new FormData(form))); location.hash = S.wanted ?? '#/home'; },
+  async skipWelcome() { await saveStudent({}); location.hash = S.wanted ?? '#/home'; },
   async yes() { const to = planLink(current); await answered('accepted'); location.hash = to; },
   change() { changing = true; return true; },
   async saveChange(form) { const p = readPlan(form); await answered('changed', p); const s = await addPlan(p); changing = false; lastReply = `Planned your way, for ${fmtWhen(s.startsAt)}. The calendar file has been saved to your downloads.`; return true; },

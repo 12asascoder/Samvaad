@@ -1,5 +1,5 @@
 // Learn: the concept list and the explain → "How does this sound?" → question loop.
-import { h, raw, S, $, thumb, concept, mastery, saveMastery, save, readAloud, stopReading, say } from './ui.js';
+import { h, raw, curly, S, $, thumb, concept, mastery, saveMastery, save, readAloud, stopReading, say } from './ui.js';
 import { TYPES, TYPE_NAMES } from './content.js';
 import { arms, pickExplanation, pickQuestion, masteryLabel } from './engine.js';
 import { check } from './neural.js';
@@ -9,7 +9,7 @@ import { dayPart } from './agent.js';
 export const FEEDBACK = { sense: 'Makes sense', hard: 'Too hard', easy: 'Too easy', another: 'Explain it another way' };
 export const masteryView = id => { const m = mastery(id), p = Math.round(m.pKnow * 100); return h`<div class="small">${masteryLabel(m)}${m.n ? h` · est. ${p}%` : ''}<div class="meter" aria-hidden="true"><i style="width:${m.n ? p : 0}%"></i></div></div>`; };
 
-export const learnPage = () => h`<div class="page"><header><h1 tabindex="-1">Learn</h1><p>Ten ideas from Class 8 science, each explained four ways.</p></header>
+export const learnPage = () => h`<div class="page"><header><h1 tabindex="-1">Learn</h1><p>Ten ideas from core computer science, for exams, technical rounds and interviews.</p></header>
   <div class="grid">${S.concepts.map(c => h`<a class="idea" href="#/learn/${c.id}">${thumb(c)}<p class="eyebrow">${c.area}</p><h3>${c.title}</h3>${masteryView(c.id)}</a>`)}</div></div>`;
 
 let L = null;
@@ -37,7 +37,7 @@ export function lessonPage(id) {
 export const leaveLesson = () => { stopReading(); L = null; };
 
 const bodyOf = (type, b) => type === 'steps' ? h`<ol>${b.map(s => h`<li>${s}</li>`)}</ol>`
-  : type === 'diagram' ? h`<figure>${raw(b.svg.replace('<svg', '<svg aria-label="Diagram, described below"'))}<figcaption>${b.caption}</figcaption></figure>` : h`<p>${b}</p>`;
+  : type === 'diagram' ? h`<figure>${raw(b.svg.replace('<svg', '<svg aria-label="Diagram, described below"'))}<figcaption>${b.caption}</figcaption></figure>` : h`<p>${curly(b)}</p>`;
 const textOf = (type, b) => type === 'steps' ? b.join(' ') : type === 'diagram' ? b.caption : b;
 
 const explain = c => h`${L.note && h`<div class="card"><p class="eyebrow">In one line</p><p class="prose">${c.idea}</p></div>`}
