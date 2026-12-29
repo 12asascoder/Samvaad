@@ -79,6 +79,7 @@ new IntersectionObserver(async ([e], o) => {
 async function check() {
   const text = $('#ans').value.trim();
   if (!text) return;
+  delete form.dataset.verdict; $('.verdict').textContent = 'Checking…'; // the first check may still be downloading the model
   const [n, m] = await engine(), { verdict, p } = n.check(m.MODELS.tcp, text);
   form.dataset.verdict = verdict;
   $('.scale i').style.left = `${(verdict === 'unsure' ? Math.min(n.SURE - .03, Math.max(1 - n.SURE + .03, p)) : p) * 100}%`;
