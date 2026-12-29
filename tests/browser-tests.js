@@ -48,7 +48,7 @@ test('site: product page demos work and every section link lands below the bar',
   D().documentElement.style.scrollBehavior = 'auto'; q('#kinds [data-i="3"]').click(); await until(() => !q('#panel .diagram').inert && q('#panel .story').inert, 'the block turned to the diagram'); W().scrollTo(0, 0); await until(() => q('.hello').style.opacity === '1' && q('.leaf'), 'the doors at the start');
   W().scrollTo(0, q('.hero').offsetHeight - W().innerHeight); await until(() => q('.dawn').style.opacity === '1' && !q('.nav.over'), 'walked through the door');
   for (const a of D().querySelectorAll('.nav nav a')) { a.click(); await until(() => { const h = q(a.getAttribute('href') + ' h2').getBoundingClientRect(); return h.top >= 50 && h.top < W().innerHeight; }, `${a.textContent} heading in view`); }
-  q('[data-theme-set=dark]').click(); eq(D().documentElement.dataset.theme, 'dark'); ok(D().documentElement.scrollWidth <= W().innerWidth);
+  q('[data-theme-set=dark]').click(); eq(D().documentElement.dataset.theme, 'dark'); eq(D().documentElement.scrollWidth, D().documentElement.clientWidth);
 });
 test('app: keeps the theme picked on the product page; "How it works" opens before sign-up', async () => {
   await load('#/about'); eq(D().documentElement.dataset.theme, 'dark'); ok(text().includes('What it can’t do')); W().localStorage.removeItem('samvaad-theme'); W().location.hash = '';

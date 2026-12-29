@@ -47,7 +47,7 @@ flowchart LR
 
 <p align="center"><img src=".github/readme/neural.svg" alt="384 inputs, 16 hidden units and one confidence, leading to right, not sure or not quite" width="100%"></p>
 
-Typed answers are checked by small neural networks written from scratch in [`neural.js`](docs/app/js/neural.js), including the backpropagation. They are trained in seconds by [`tools/build.mjs`](tools/build.mjs) on 342 example answers written for this project.
+Typed answers are checked by small neural networks written from scratch in [`neural.js`](docs/app/js/neural.js), including the backpropagation. They are trained in seconds by [`tools/build.mjs`](tools/build.mjs) on 337 example answers written for this project.
 
 It says **"not sure"** instead of guessing, and the student can press **"The checker got this wrong"**, which removes that verdict from everything.
 
@@ -81,10 +81,10 @@ Made-up example students live in a separate database. The student can delete one
 
 | Part | Right | Wrong | Not sure | Caution |
 | --- | --- | --- | --- | --- |
-| Typed answers, blind set of 79 | **63** | 0 | 16 | Written before training, but by the same author |
-| Same set, without the neural network | 57 | 0 | 22 | |
-| Cross-validation, 342 answers | 111 | 10 | 221 | Each judged by models that never saw it |
-| Trick answers, 36 | 7 | 3 | 26 | Follows wording, not logic: negated claims can fool it |
+| Typed answers, blind set of 79 | **62** | 0 | 17 | Written before training, but by the same author |
+| Same set, without the neural network | 55 | 0 | 24 | |
+| Cross-validation, 337 answers | 111 | 14 | 212 | Each judged by models that never saw it |
+| Trick answers, 36 | 8 | 3 | 25 | Follows wording, not logic: negated claims can fool it |
 
 Key words, on three synthetic voices: 77% of 180 found, with 6% false alarms. The limit was tuned on these clips, so expect worse with real students, noise and accents.
 
@@ -154,7 +154,7 @@ It retrains the answer checker, rewrites `TEACHER_FACTS.md` and updates the offl
 
 **Audience.** The first version taught Class 8 science. It now covers core computer science for BTech students, because that is who will use it. Answers saved from the old lessons are ignored.
 
-**Design.** The dark opening comes from the original homepage. Everything after it follows Apple's system look, in light and dark, and starts with whichever the device uses. The product page takes its structure from the Vanora and Anyaa sites. Fonts are the device's own, with the bundled Geist as a fallback, so no request goes to a font service. The footer wordmark is drawn from STIX Two Text Bold (SIL Open Font License) and shipped as an outline.
+**Design.** The dark opening comes from the original homepage. Everything after it follows Apple's system look, in light and dark, and starts with whichever the device uses. The product page takes its structure from the Vanora and Anyaa sites, including Vanora's idea of scrolling through an opening door. The doors and the turning block are plain CSS 3D, with no library, and stay still for people who ask for less motion. Fonts are the device's own, with the bundled Geist as a fallback, so no request goes to a font service. The footer wordmark is drawn from STIX Two Text Bold (SIL Open Font License) and shipped as an outline.
 
 **Study time.** The app does not ask for a free time slot. It is meant to be there whenever the student is on their device, so suggestions are for *now*: "Yes" starts the activity and "Change it" can plan it for later, which also saves a calendar file. Alerts are optional and work while Samvaad is open behind other windows. A website cannot run once it is fully closed. On a computer, Chrome and Edge can start an installed app at sign-in.
 

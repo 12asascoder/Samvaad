@@ -38,7 +38,7 @@ export function judge(model, text) {
   let z = model.b;
   for (const f of set) z += w(f);
   const p = 1 / (1 + Math.exp(-z));
-  const known = toks.filter(t => Object.hasOwn(model.w, t)).length;
+  const known = toks.filter(t => /[a-z]/.test(t) && Object.hasOwn(model.w, t)).length;
   // An important word used in a negated (or un-negated) way we never trained on could flip the meaning.
   const flipped = toks.some(t => !Object.hasOwn(model.w, t) && Math.abs(w(t.startsWith('not_') ? t.slice(4) : 'not_' + t)) > 0.3);
   const lost = known < LIMITS.minKnown || known / toks.length < LIMITS.coverage;

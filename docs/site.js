@@ -25,7 +25,7 @@ function walk() {
   const hello = 1 - between(p, .04, .24);
   $('.hello').style.opacity = hello; $('.hello').style.visibility = hello > .01 ? '' : 'hidden';
   $('.dawn').style.opacity = between(p, .74, .95);
-  $('.nav').classList.toggle('over', scrollY < hero.offsetTop + hero.offsetHeight - 60 && p < .86); // clear over the dark, then frosted
+  $('.nav').classList.toggle('over', scrollY < hero.offsetTop + hero.offsetHeight - 60 && p < .56); // clear over the dark, then frosted
 }
 if (!still.matches) gate.addEventListener('pointermove', e => { $('.hall').style.transform = `rotateY(${(e.clientX / innerWidth - .5) * 7}deg) rotateX(${(.5 - e.clientY / innerHeight) * 4}deg)`; });
 
@@ -43,7 +43,7 @@ const faces = [...$('.block').children];
 let kind = -1;
 function turn(at) {
   const x = Math.min(TYPES.length - 1.001, Math.max(0, at * TYPES.length - .5)), pos = Math.floor(x) + between(x % 1, .28, .72), i = Math.round(pos);
-  $('.block').style.setProperty('--pos', still.matches ? i : pos);
+  $('.block').style.setProperty('--pos', still.matches ? i : pos); $('.block').style.setProperty('--away', still.matches ? 0 : Math.sin(Math.PI * (pos % 1)));
   faces.forEach((f, j) => { const off = Math.abs(j - pos); f.style.visibility = off < .999 ? '' : 'hidden'; f.style.setProperty('--shade', still.matches ? 0 : Math.min(1, off) * .3); });
   if (i === kind) return;
   kind = i;
